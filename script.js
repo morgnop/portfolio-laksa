@@ -38,7 +38,7 @@ const I18N = {
     goal_2: "Next, I will focus on data analysis and data processing as advanced skills.",
     sec_hands: "Hands-on work", proj_title: "Selected projects",
     proj_lead: "Three hands-on projects in computer hardware and networking.",
-    view_project: "View project", prev: "Previous", next: "Next", close: "Close",
+    //view_project: "View project", prev: "Previous", next: "Next", close: "Close",
     lbl_goal: "Goal", lbl_tools: "Tools", lbl_process: "Process", lbl_result: "Result",
     cat_p1: "Hardware", cat_p2: "Installation", cat_p3: "Monitoring",
     p1_title: "PC Maintenance & Troubleshooting",
@@ -113,7 +113,7 @@ const I18N = {
     goal_2: "Fokus berikutnya adalah analisis data dan pengolahan data sebagai kompetensi lanjutan.",
     sec_hands: "Pekerjaan praktik", proj_title: "Proyek pilihan",
     proj_lead: "Tiga pekerjaan praktik di bidang perangkat komputer dan jaringan.",
-    view_project: "Lihat proyek", prev: "Sebelumnya", next: "Berikutnya", close: "Tutup",
+    //view_project: "Lihat proyek", prev: "Sebelumnya", next: "Berikutnya", close: "Tutup",
     lbl_goal: "Tujuan", lbl_tools: "Alat", lbl_process: "Proses", lbl_result: "Hasil",
     cat_p1: "Perangkat keras", cat_p2: "Pemasangan", cat_p3: "Pemantauan",
     p1_title: "Maintenance & Troubleshooting PC",
@@ -261,8 +261,7 @@ function renderCases() {
         <h3>${t(p.id + "_title")}</h3>
         <p>${t(p.id + "_goal")}</p>
         <p class="case__result">${t(p.id + "_result").split(". ")[0].replace(/\.$/, "")}.</p>
-        <button class="link" data-open="${i}">${t("view_project")} <span aria-hidden="true">→</span></button>
-      </div>
+       
     </article>`).join("");
   $("#footProjects").innerHTML = PROJECTS.map((p, i) => `<li><button data-open="${i}">${t(p.id + "_title")}</button></li>`).join("");
 }
