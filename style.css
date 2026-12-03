@@ -296,18 +296,22 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.08; letter-spacing: -.03em; }
   .proj__grid { grid-template-columns: 1fr; gap: 2px; }
   .proj__grid dd { margin-bottom: 10px; }
   .announce { font-size: .78rem; padding-inline: 38px; }
-  .modal-nav {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
+    .modal__nav {
+    display: grid;
+    grid-template-columns: 1fr; /* Single column */
+    gap: 12px; /* Space between items */
+    margin-top: 24px;
+    }
   .modal__count {
-    order: -1;
-    width: 100%;
+    grid-row: 1; /* Force the counter to the very top */
     text-align: center;
-    margin-bottom: 8px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    padding: 0;
+    margin: 0;
   }
   .modal__nav .btn {
-    flex: 1;
+        width: 100%; /* Make buttons full width */
     justify-content: center;
   }
 }
