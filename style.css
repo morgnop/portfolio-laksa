@@ -284,9 +284,32 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.08; letter-spacing: -.03em; }
   .case, .case:nth-child(even) { grid-template-columns: 1fr; }
   .case:nth-child(even) .case__media { order: 0; }
   .case__media { min-height: 0; aspect-ratio: 4 / 3; }
-  .modal__box { grid-template-columns: 1fr; overflow-y: auto; }
-  .modal__media { aspect-ratio: 16 / 10; min-height: 0; }
-  .modal__body { overflow: visible; }
+  .modal {
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh; /* Dynamic viewport height (handles mobile browser bars) */
+    max-height: 100dvh;
+    margin: 0;
+  }
+  .modal__box { display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-height: 100%;
+    border-radius: 0; /* Square edges on mobile */
+    overflow: hidden; /* Stop the whole box from scrolling */}
+  .modal__media { flex: none; /* Image stays fixed size at the top */
+    aspect-ratio: 16 / 9;
+    width: 100%;}
+  .modal__body { flex: 1; /* Takes up remaining space */
+    overflow-y: auto; /* Only the text scrolls */
+    padding: 24px 20px; /* Tighter padding for small screens */ }
+  .modal__close {
+    position: fixed; 
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+  }
 }
 @media (max-width: 560px) {
   .section { padding: 72px 0; }
@@ -299,20 +322,25 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.08; letter-spacing: -.03em; }
     .modal__nav {
     display: grid;
     grid-template-columns: 1fr; /* Single column */
-    gap: 12px; /* Space between items */
+    position: sticky; /* Keeps it at the bottom of the scroll area */
+    bottom: -24px; /* Offsets the body padding */
+    background: var(--surface);
+    padding: 16px 0;
     margin-top: 24px;
+    z-index: 10;
     }
   .modal__count {
     grid-row: 1; /* Force the counter to the very top */
     text-align: center;
-    font-size: 0.85rem;
-    color: var(--muted);
-    padding: 0;
     margin: 0;
+    font-size: 0.85rem;
   }
   .modal__nav .btn {
-        width: 100%; /* Make buttons full width */
+    width: 100%; /* Make buttons full width */
     justify-content: center;
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    white-space: nowrap; 
   }
 }
 @media (prefers-reduced-motion: reduce) {
