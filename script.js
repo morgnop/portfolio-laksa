@@ -68,7 +68,7 @@ const I18N = {
     edu_major: "Computer and Network Engineering (TKJ)", edu_status: "Status: in progress",
     sec_contact: "Contact", contact_title: "Let's talk.",
     contact_lead: "Open to questions about my portfolio and work experience.",
-    send_email: "Send Email", copy_email: "Copy email",
+    send_email: "Send Email", copy_email: "Copy email", view_github: "GitHub",
     footer_tag: "Computer and Network Engineering student, building toward Data Science.",
     ft_explore: "Explore", ft_work: "Selected work", ft_reach: "Reach me",
     footer: "Digital Portfolio | Grade 12 TKJ 2",
@@ -143,7 +143,7 @@ const I18N = {
     edu_major: "Teknik Komputer dan Jaringan (TKJ)", edu_status: "Status: sedang ditempuh",
     sec_contact: "Hubungi", contact_title: "Mari bicara.",
     contact_lead: "Terbuka untuk komunikasi terkait portofolio dan pengalaman praktik.",
-    send_email: "Kirim Email", copy_email: "Salin email",
+    send_email: "Kirim Email", copy_email: "Salin email", view_github: "GitHub",
     footer_tag: "Siswa Teknik Komputer dan Jaringan, menuju bidang Sains Data.",
     ft_explore: "Jelajahi", ft_work: "Proyek pilihan", ft_reach: "Hubungi saya",
     footer: "Portofolio Digital | XII TKJ 2",
@@ -190,6 +190,7 @@ const FEATURE_ICONS = [
   '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'
 ];
 const EMAIL = "laksanugraha092@gmail.com";
+const GITHUB = "https://github.com/morgnop";
 
 /* ---------- Helpers & state ---------- */
 const $ = (s, el = document) => el.querySelector(s);
