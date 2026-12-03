@@ -220,8 +220,8 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.08; letter-spacing: -.03em; }
 .proj__grid dt { font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); padding-top: 4px; }
 .proj__grid dd { color: var(--text); font-size: .96rem; }
 .proj__grid dd.result { font-weight: 700; color: var(--ink); }
-.modal__nav { margin-top: auto; padding-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); }
-.modal__count { font-size: .85rem; color: var(--muted); font-weight: 700; }
+.modal__nav { margin-top: 32px; padding-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); }
+.modal__count { font-size: .85rem; color: var(--muted); font-weight: 700; white-space: nowrap; }
 
 /* EXPERIENCE */
 .quote { margin-bottom: 36px; padding: clamp(28px, 5vw, 56px); background: var(--dark); color: var(--dark-ink); border-radius: 28px; }
@@ -296,6 +296,20 @@ h1, h2, h3, h4 { color: var(--ink); line-height: 1.08; letter-spacing: -.03em; }
   .proj__grid { grid-template-columns: 1fr; gap: 2px; }
   .proj__grid dd { margin-bottom: 10px; }
   .announce { font-size: .78rem; padding-inline: 38px; }
+  .modal-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .modal__count {
+    order: -1;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .modal__nav .btn {
+    flex: 1;
+    justify-content: center;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
