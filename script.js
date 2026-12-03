@@ -252,7 +252,7 @@ function renderSkills() {
 function renderCases() {
   $("#caseList").innerHTML = PROJECTS.map((p, i) => `
     <article class="case">
-      <div class="case__media" data-open="${i}" role="button" tabindex="0" aria-label="${t(p.id + "_title")}">
+      <div class="case__media">
         <img src="${p.img}" alt="${t(p.id + "_alt")}" style="object-position:${p.pos}" loading="lazy" />
         <span class="case__num">0${i + 1}</span>
       </div>
@@ -303,11 +303,7 @@ document.addEventListener("click", (e) => {
   const trg = e.target.closest("[data-open]");
   if (trg) openModal(Number(trg.dataset.open));
 });
-document.addEventListener("keydown", (e) => {
-  if ((e.key === "Enter" || e.key === " ") && e.target.matches(".case__media")) {
-    e.preventDefault(); openModal(Number(e.target.dataset.open));
-  }
-});
+
 
 function renderAll() {
   applyStatic();
